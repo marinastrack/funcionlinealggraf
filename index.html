@@ -199,11 +199,12 @@
                 </div>
 
                 <!-- FÓRMULA PRINCIPAL GIGANTE ESTILO PIZARRA CANVA -->
-                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 text-center my-4 shadow-[6px_6px_0px_0px_#4f46e5] border-3 border-slate-900">
-                    <div class="text-3xl sm:text-5xl font-extrabold tracking-wider whitespace-nowrap text-amber-300 py-1">
+                <!-- CAMBIO 1: Se agregó 'whitespace-nowrap overflow-x-auto' y ajuste de texto responsivo 'text-2xl sm:text-4xl md:text-5xl' -->
+                <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-6 text-center my-4 shadow-[6px_6px_0px_0px_#4f46e5] border-3 border-slate-900">
+                    <div class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-wider text-amber-300 py-1 whitespace-nowrap overflow-x-auto">
                         <span class="katex-formula" data-formula="f(x) = m \cdot x + b"></span>
                     </div>
-                 
+                   
                 </div>
 
                 <p class="font-handwriting text-2xl text-indigo-900 font-bold mb-3">¿Qué significa cada ingrediente de la fórmula?</p>
@@ -551,8 +552,8 @@
                     
                     <div class="bg-purple-100 p-4 rounded-2xl border-2 border-purple-300 text-center">
                         <span class="text-xs font-extrabold text-purple-900 block uppercase">Ecuación Actual</span>
-                        <div id="live-equation" class="text-2xl sm:text-3xl font-extrabold text-purple-950 font-rounded mt-1">
-                            y = 2.0x + 1.0
+                        <div id="live-equation" class="text-2xl sm:text-3xl font-extrabold text-purple-950 font-rounded mt-1 min-h-[50px] flex items-center justify-center">
+                            <!-- Renderizado dinámico en fracciones con KaTeX -->
                         </div>
                     </div>
 
@@ -560,7 +561,7 @@
                     <div class="space-y-2">
                         <div class="flex justify-between items-center text-sm">
                             <span class="font-extrabold text-slate-800">Pendiente (<span class="katex-formula" data-formula="m"></span>):</span>
-                            <span id="slider-m-val" class="font-black text-purple-700 font-rounded text-base">2.0</span>
+                            <span id="slider-m-val" class="font-black text-purple-700 font-rounded text-base">2</span>
                         </div>
                         <input type="range" id="slider-m" min="-5" max="5" step="0.5" value="2" class="w-full">
                         <p class="text-[11px] text-slate-500 font-semibold">Regula la inclinación y dirección de la recta.</p>
@@ -570,9 +571,9 @@
                     <div class="space-y-2 pt-2 border-t border-slate-200">
                         <div class="flex justify-between items-center text-sm">
                             <span class="font-extrabold text-slate-800">Ordenada al origen (<span class="katex-formula" data-formula="b"></span>):</span>
-                            <span id="slider-b-val" class="font-black text-indigo-700 font-rounded text-base">1.0</span>
+                            <span id="slider-b-val" class="font-black text-indigo-700 font-rounded text-base">1</span>
                         </div>
-                        <input type="range" id="slider-b" min="-6" max="6" step="1" value="1" class="w-full">
+                        <input type="range" id="slider-b" min="-6" max="6" step="0.5" value="1" class="w-full">
                         <p class="text-[11px] text-slate-500 font-semibold">Mueve la recta arriba o abajo en el eje Y.</p>
                     </div>
 
@@ -639,13 +640,13 @@
         </div>
 
         <!-- FOOTER CANVA BOTÓN IMPRESIÓN -->
-         <!--<footer class="text-center py-6 border-t-3 border-slate-900/30 text-slate-800 text-xs sm:text-sm font-bold flex flex-col md:flex-row items-center justify-between gap-4 no-print">
+       <!-- <footer class="text-center py-6 border-t-3 border-slate-900/30 text-slate-800 text-xs sm:text-sm font-bold flex flex-col md:flex-row items-center justify-between gap-4 no-print">
             <p class="font-handwriting text-2xl text-slate-900">🏫 Material Didáctico Escolar • Listo para imprimir en imprenta o gigantografía</p>
             <button onclick="window.print()" class="canva-pill px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold font-rounded transition flex items-center gap-2 shadow-[4px_4px_0px_0px_#000] rounded-2xl">
                 <i class="fa-solid fa-print"></i> Imprimir Póster o Guardar PDF
             </button>
-        </footer> -->
-
+        </footer>
+		 -->
     </div>
 
     <!-- JAVASCRIPT INTERACTIVE LOGIC -->
@@ -726,95 +727,58 @@
             const liveEq = document.getElementById('live-equation');
             const badgeType = document.getElementById('slope-type-badge');
 
+            // CAMBIO 2: Nueva función para convertir cualquier valor decimal a expresión en fracción de KaTeX
+            function formatFractionTex(val, isSlope = false) {
+                if (val === 0) return isSlope ? "" : "0";
+                const sign = val < 0 ? "-" : "";
+                const absVal = Math.abs(val);
+                
+                let num = Math.round(absVal * 100);
+                let den = 100;
+                const gcd = (a, b) => b ? gcd(b, a % b) : a;
+                const g = gcd(num, den);
+                num /= g;
+                den /= g;
+
+                if (den === 1) {
+                    if (isSlope) {
+                        if (num === 1) return sign === "-" ? "-" : "";
+                    }
+                    return `${sign}${num}`;
+                }
+                return `${sign}\\frac{${num}}{${den}}`;
+            }
+
+            // CAMBIO 3: Construcción estandarizada de la ecuación en LaTeX usando fracciones
+            function buildEquationTex(m, b) {
+                let mTex = formatFractionTex(m, true);
+                let bTex = "";
+                
+                if (b > 0) {
+                    bTex = ` + ${formatFractionTex(b, false)}`;
+                } else if (b < 0) {
+                    let bValStr = formatFractionTex(Math.abs(b), false);
+                    bTex = ` - ${bValStr}`;
+                }
+
+                if (m === 0) {
+                    if (b === 0) return "y = 0";
+                    return `y = ${formatFractionTex(b, false)}`;
+                }
+
+                return `y = ${mTex}x${bTex}`;
+            }
+
             function drawCartesianGrid() {
-                const w = canvas.width;
-                const h = canvas.height;
-                const originX = w / 2;
-                const originY = h / 2;
-                const scale = 25; // pixels per unit
-
-                ctx.clearRect(0, 0, w, h);
-
-                // Grid lines
-                ctx.strokeStyle = '#e2e8f0';
-                ctx.lineWidth = 1;
-
-                for (let x = 0; x < w; x += scale) {
-                    ctx.beginPath();
-                    ctx.moveTo(x, 0);
-                    ctx.lineTo(x, h);
-                    ctx.stroke();
-                }
-
-                for (let y = 0; y < h; y += scale) {
-                    ctx.beginPath();
-                    ctx.moveTo(0, y);
-                    ctx.lineTo(w, y);
-                    ctx.stroke();
-                }
-
-                // Axes X and Y
-                ctx.strokeStyle = '#0f172a';
-                ctx.lineWidth = 2.5;
-
-                // Axis X
-                ctx.beginPath();
-                ctx.moveTo(0, originY);
-                ctx.lineTo(w, originY);
-                ctx.stroke();
-
-                // Axis Y
-                ctx.beginPath();
-                ctx.moveTo(originX, 0);
-                ctx.lineTo(originX, h);
-                ctx.stroke();
-
-                // Axis labels
-                ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 12px Plus Jakarta Sans';
-                ctx.fillText('X', w - 15, originY - 8);
-                ctx.fillText('Y', originX + 8, 15);
-
-                // Draw function y = m*x + b
                 const m = parseFloat(sliderM.value);
                 const b = parseFloat(sliderB.value);
 
-                // Calculate 2 points on edges
-                const x1 = -10;
-                const y1 = m * x1 + b;
-                const x2 = 10;
-                const y2 = m * x2 + b;
-
-                const cx1 = originX + x1 * scale;
-                const cy1 = originY - y1 * scale;
-                const cx2 = originX + x2 * scale;
-                const cy2 = originY - y2 * scale;
-
-                // Line
-                ctx.strokeStyle = m > 0 ? '#10b981' : (m < 0 ? '#f43f5e' : '#f59e0b');
-                ctx.lineWidth = 4.5;
-                ctx.beginPath();
-                ctx.moveTo(cx1, cy1);
-                ctx.lineTo(cx2, cy2);
-                ctx.stroke();
-
-                // Y-intercept point (0, b)
-                const pointY = originY - b * scale;
-                ctx.fillStyle = '#10b981';
-                ctx.beginPath();
-                ctx.arc(originX, pointY, 7, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = '#ffffff';
-                ctx.stroke();
-
-                // Update text displays
-                sliderMVal.textContent = m.toFixed(1);
-                sliderBVal.textContent = b.toFixed(1);
+                // Renderizado dinámico mediante KaTeX de las fracciones en los Sliders y la Ecuación Principal
+                katex.render(formatFractionTex(m, false), sliderMVal, { throwOnError: false });
+                katex.render(formatFractionTex(b, false), sliderBVal, { throwOnError: false });
                 
-                const sign = b >= 0 ? '+' : '-';
-                const absB = Math.abs(b);
-                liveEq.textContent = `y = ${m.toFixed(1)}x ${sign} ${absB.toFixed(1)}`;
+                const eqTex = buildEquationTex(m, b);
+                katex.render(eqTex, liveEq, { throwOnError: false, displayMode: true });
 
                 if (m > 0) {
                     badgeType.textContent = "📈 Recta Creciente (m > 0)";
@@ -825,6 +789,131 @@
                 } else {
                     badgeType.textContent = "➡️ Recta Constante (m = 0)";
                     badgeType.className = "canva-pill px-3 py-2 bg-amber-200 text-slate-900 font-extrabold text-xs text-center rounded-xl";
+                }
+
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const scale = 22; // Pixeles por unidad matemática
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Fondo del gráfico
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(0, 0, w, h);
+
+                // Grilla / Cuadrícula
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "#e2e8f0";
+                
+                for (let x = -10; x <= 10; x++) {
+                    const sx = cx + x * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, 0);
+                    ctx.lineTo(sx, h);
+                    ctx.stroke();
+                }
+                for (let y = -10; y <= 10; y++) {
+                    const sy = cy - y * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(0, sy);
+                    ctx.lineTo(w, sy);
+                    ctx.stroke();
+                }
+
+                // Ejes principales X e Y
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = "#0f172a";
+                
+                // Eje X
+                ctx.beginPath();
+                ctx.moveTo(0, cy);
+                ctx.lineTo(w, cy);
+                ctx.stroke();
+
+                // Eje Y
+                ctx.beginPath();
+                ctx.moveTo(cx, 0);
+                ctx.lineTo(cx, h);
+                ctx.stroke();
+
+                // Marcas y graduación numérica
+                ctx.fillStyle = "#64748b";
+                ctx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+
+                for (let x = -8; x <= 8; x += 2) {
+                    if (x === 0) continue;
+                    const sx = cx + x * scale;
+                    if (sx > 10 && sx < w - 10) {
+                        ctx.beginPath();
+                        ctx.moveTo(sx, cy - 4);
+                        ctx.lineTo(sx, cy + 4);
+                        ctx.stroke();
+                        ctx.fillText(x, sx, cy + 6);
+                    }
+                }
+
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                for (let y = -8; y <= 8; y += 2) {
+                    if (y === 0) continue;
+                    const sy = cy - y * scale;
+                    if (sy > 10 && sy < h - 10) {
+                        ctx.beginPath();
+                        ctx.moveTo(cx - 4, sy);
+                        ctx.lineTo(cx + 4, sy);
+                        ctx.stroke();
+                        ctx.fillText(y, cx - 8, sy);
+                    }
+                }
+
+                // Etiquetas de ejes
+                ctx.fillStyle = "#0f172a";
+                ctx.font = "extrabold 12px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText("X", w - 15, cy - 15);
+                ctx.fillText("Y", cx + 15, 15);
+
+                // Trazar la recta y = m * x + b
+                const x1 = -15;
+                const y1 = m * x1 + b;
+                const x2 = 15;
+                const y2 = m * x2 + b;
+
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = "#8b5cf6"; // Color Violeta
+                ctx.beginPath();
+                ctx.moveTo(cx + x1 * scale, cy - y1 * scale);
+                ctx.lineTo(cx + x2 * scale, cy - y2 * scale);
+                ctx.stroke();
+
+                // Punto Ordenada al Origen (0, b) - Verde
+                const sy_b = cy - b * scale;
+                if (sy_b >= 0 && sy_b <= h) {
+                    ctx.fillStyle = "#10b981";
+                    ctx.beginPath();
+                    ctx.arc(cx, sy_b, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.stroke();
+                }
+
+                // Punto Raíz / Intersección con Eje X (-b/m, 0) - Rojo/Rosa
+                if (m !== 0) {
+                    const x_int = -b / m;
+                    const sx_int = cx + x_int * scale;
+                    if (sx_int >= 0 && sx_int <= w) {
+                        ctx.fillStyle = "#f43f5e";
+                        ctx.beginPath();
+                        ctx.arc(sx_int, cy, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.lineWidth = 2;
+                        ctx.strokeStyle = "#0f172a";
+                        ctx.stroke();
+                    }
                 }
             }
 
