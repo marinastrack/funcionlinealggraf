@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gigantografía Educativa - Función Lineal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX CSS & JS for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Google Fonts: Fredoka, Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f4f0;
+            background-image: 
+                radial-gradient(#cbd5e1 1.5px, transparent 1.5px),
+                radial-gradient(#cbd5e1 1.5px, #f4f4f0 1.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: #0f172a;
+        }
+        .font-rounded {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+        /* Canva / Neo-brutalism Sticker Card styling */
+        .canva-card {
+            background: #ffffff;
+            border: 3.5px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            border-radius: 24px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .canva-card:hover {
+            transform: translateY(-3px) rotate(-0.5deg);
+            box-shadow: 9px 9px 0px 0px #0f172a;
+        }
+        .canva-pill {
+            border: 2.5px solid #0f172a;
+            box-shadow: 3px 3px 0px 0px #0f172a;
+        }
+        .tape-effect {
+            position: relative;
+        }
+        .tape-effect::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 110px;
+            height: 26px;
+            background: rgba(254, 240, 138, 0.85);
+            border: 1px dashed rgba(202, 138, 4, 0.5);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            z-index: 20;
+        }
+        /* Custom Sliders */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 12px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            border: 2px solid #0f172a;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ff4757;
+            border: 2.5px solid #0f172a;
+            margin-top: -8px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px #0f172a;
+        }
+        @media print {
+            body {
+                background: white;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .canva-card {
+                box-shadow: none !important;
+                border-width: 2px !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6 md:p-8 text-slate-900">
+
+    <!-- MAIN CONTAINER - FORMATO GIGANTOGRAFÍA CANVA 150x90 CM -->
+    <div class="max-w-7xl mx-auto space-y-6 sm:space-y-8">
+
+        <!-- HEADER BANNER SUPER DINÁMICO Y ESTILO CANVA -->
+        <header class="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 p-6 sm:p-8 md:p-10 border-4 border-slate-900 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)]">
+            
+            <!-- Elementos decorativos flotantes de fondo -->
+            <div class="absolute -right-10 -bottom-10 opacity-20 pointer-events-none transform rotate-12">
+                <i class="fa-solid fa-chart-line text-[280px] text-slate-900"></i>
+            </div>
+            <div class="absolute top-3 right-1/4 opacity-30 pointer-events-none hidden md:block">
+                <span class="font-handwriting text-4xl text-slate-900 font-bold">f(x) = m·x + b</span>
+            </div>
+
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-yellow-300 font-bold text-xs sm:text-sm shadow-md">
+                        <i class="fa-solid fa-sparkles text-amber-400"></i> MATEMÁTICA EN ACCIÓN • 14 AÑOS (2.º / 3.er AÑO)
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold font-rounded tracking-tight text-slate-900 leading-tight">
+                        📏 LA FUNCIÓN LINEAL <br class="hidden sm:block">
+                        <span class="bg-indigo-600 text-white px-4 py-1.5 rounded-2xl inline-block mt-2 transform -rotate-1 shadow-[4px_4px_0px_0px_#000] border-2 border-slate-900">
+                            ¡DESCUBRILA EN TU DÍA A DÍA! 🚀
+                        </span>
+                    </h1>
+                </div>
+
+                <!-- BADGES ESTILO CANVA CARTEL -->
+                <div class="flex flex-wrap md:flex-col gap-3 shrink-0">
+                    <div class="bg-emerald-300 border-3 border-slate-900 px-4 py-3 rounded-2xl flex items-center gap-3 shadow-[4px_4px_0px_0px_#0f172a] transform -rotate-1">
+                        <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-300 font-bold flex items-center justify-center text-xl shrink-0">💡</span>
+                        <div>
+                            <span class="block text-[10px] text-slate-900/80 uppercase font-extrabold tracking-wider">Superpoder</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-900">Modelar la Realidad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1 Y 2: CONCEPTO Y FÓRMULA MÁGICA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            
+            <!-- TARJETA 1: ¿QUÉ ES? (STICKER CANVA) -->
+            <div class="lg:col-span-5 canva-card p-6 sm:p-8 bg-sky-100/70 border-sky-900 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-3 right-3 opacity-10 font-handwriting text-7xl font-bold select-none">y = ax+b</div>
+                
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-rounded font-extrabold flex items-center justify-center text-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#000]">1</span>
+                        <h2 class="text-2xl sm:text-3xl font-rounded font-bold text-slate-900">¿Qué es una Función Lineal?</h2>
+                    </div>
+
+                    <p class="text-slate-800 text-base sm:text-lg leading-relaxed mb-6 font-medium">
+                        Es una regla matemática entre dos cosas: <strong class="bg-sky-200 px-2 py-0.5 rounded-lg border border-sky-400">cuando una cambia, la otra responde siempre al mismo ritmo constante.</strong>
+                    </p>
+
+                    <!-- REGLA DE ORO CON ESTILO NOTA ADHESIVA -->
+                    <div class="bg-amber-200 border-3 border-slate-900 rounded-2xl p-4 sm:p-5 mb-4 shadow-[4px_4px_0px_0px_#0f172a] transform -rotate-1 tape-effect">
+                        <div class="flex items-start gap-3">
+                            <span class="text-3xl">⭐</span>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 font-rounded text-lg">La Regla de Oro</h4>
+                                <p class="text-xs sm:text-sm text-slate-900 font-semibold mt-1 leading-relaxed">
+                                    Si dibujás la relación en los ejes cartesianos, <span class="underline decoration-wavy decoration-rose-500 font-extrabold">¡SIEMPRE obtenés una LÍNEA RECTA perfecta!</span> Sin curvas ni quiebres.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-4 border-t-3 border-slate-900/20">
+                    <div class="bg-white border-2 border-slate-900 p-3 rounded-2xl text-center shadow-[2px_2px_0px_0px_#000]">
+                        <span class="text-sky-600 font-extrabold block text-sm font-rounded">📈 Cambio</span>
+                        <span class="text-xs font-bold text-slate-700">Constante / Proporcional</span>
+                    </div>
+                    <div class="bg-white border-2 border-slate-900 p-3 rounded-2xl text-center shadow-[2px_2px_0px_0px_#000]">
+                        <span class="text-emerald-600 font-extrabold block text-sm font-rounded">✏️ Dibujo</span>
+                        <span class="text-xs font-bold text-slate-700">Recta Infinita</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2: LA FÓRMULA MÁGICA -->
+            <div class="lg:col-span-7 canva-card p-6 sm:p-8 bg-indigo-50 border-indigo-950">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-rounded font-extrabold flex items-center justify-center text-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#000]">2</span>
+                        <h2 class="text-2xl sm:text-3xl font-rounded font-bold text-indigo-950">La Fórmula Mágica</h2>
+                    </div>
+                    <span class="canva-pill px-3 py-1 bg-yellow-300 text-slate-900 font-extrabold text-xs rounded-full uppercase tracking-wider">Ecuación Explícita</span>
+                </div>
+
+                <!-- FÓRMULA PRINCIPAL GIGANTE ESTILO PIZARRA CANVA -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 text-center my-4 shadow-[6px_6px_0px_0px_#4f46e5] border-3 border-slate-900">
+                    <div class="text-3xl sm:text-5xl font-extrabold tracking-wider text-amber-300 py-1">
+                        <span class="katex-formula" data-formula="f(x) = m \cdot x + b"></span>
+                    </div>
+                 
+                </div>
+
+                <p class="font-handwriting text-2xl text-indigo-900 font-bold mb-3">¿Qué significa cada ingrediente de la fórmula?</p>
+
+                <!-- DESGLOSE DE INGREDIENTES CON TARJETAS COLORIDAS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    
+                    <!-- Y -->
+                    <div class="bg-pink-100 border-2 border-slate-900 p-3.5 rounded-2xl shadow-[3px_3px_0px_0px_#000]">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="katex-formula text-2xl font-extrabold text-pink-600" data-formula="y \text{ o } f(x)"></span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-pink-400 text-slate-900 border border-slate-900">RESULTADO</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm font-rounded">Variable Dependiente</h3>
+                        <p class="text-xs text-slate-800 mt-1 font-medium">El resultado final que querés averiguar. <br><em class="text-pink-700 font-bold">(Ej: Costo final del taxi, ahorros)</em></p>
+                    </div>
+
+                    <!-- X -->
+                    <div class="bg-cyan-100 border-2 border-slate-900 p-3.5 rounded-2xl shadow-[3px_3px_0px_0px_#000]">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="katex-formula text-2xl font-extrabold text-cyan-600" data-formula="x"></span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-cyan-400 text-slate-900 border border-slate-900">ENTRADA</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm font-rounded">Variable Independiente</h3>
+                        <p class="text-xs text-slate-800 mt-1 font-medium">El dato que cambia o vos elegís. <br><em class="text-cyan-700 font-bold">(Ej: Cantidad de Km, horas de juego)</em></p>
+                    </div>
+
+                    <!-- M -->
+                    <div class="bg-amber-100 border-2 border-slate-900 p-3.5 rounded-2xl shadow-[3px_3px_0px_0px_#000]">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="katex-formula text-2xl font-extrabold text-amber-600" data-formula="m"></span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-400 text-slate-900 border border-slate-900">RITMO</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm font-rounded">Pendiente (Inclinación)</h3>
+                        <p class="text-xs text-slate-800 mt-1 font-medium">La velocidad a la que sube o baja. <br><em class="text-amber-800 font-bold">(Ej: Precio por cada 1 km, gasto/hora)</em></p>
+                    </div>
+
+                    <!-- B -->
+                    <div class="bg-emerald-100 border-2 border-slate-900 p-3.5 rounded-2xl shadow-[3px_3px_0px_0px_#000]">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="katex-formula text-2xl font-extrabold text-emerald-600" data-formula="b"></span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-400 text-slate-900 border border-slate-900">INICIO</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm font-rounded">Ordenada al Origen</h3>
+                        <p class="text-xs text-slate-800 mt-1 font-medium">Punto de arranque en el eje $Y$ (cuando $x=0$). <br><em class="text-emerald-800 font-bold">(Ej: Bajada de bandera, depósito base)</em></p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN 3: COMPORTAMIENTO Y PASOS PARA GRAFICAR -->
+        <div class="canva-card p-6 sm:p-8 bg-emerald-50/80 border-slate-900">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-rounded font-extrabold flex items-center justify-center text-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#000]">3</span>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-rounded font-bold text-slate-900">¿Cómo se comporta la Recta?</h2>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-700">El signo de la pendiente (<span class="katex-formula font-bold" data-formula="m"></span>) te dice si la recta sube, baja o queda plana</p>
+                    </div>
+                </div>
+                <span class="font-handwriting text-3xl text-emerald-800 font-bold hidden sm:block">¡Observá la dirección! 🧭</span>
+            </div>
+
+            <!-- GRID DE TIPOS DE RECTA ESTILO CARTEL -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- CRECIENTE -->
+                <div class="bg-white border-3 border-slate-900 rounded-3xl p-5 flex flex-col justify-between shadow-[5px_5px_0px_0px_#10b981]">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="canva-pill px-3 py-1 rounded-full text-xs font-black bg-emerald-300 text-slate-900">
+                                m > 0 (Positiva)
+                            </span>
+                            <span class="text-3xl">🚀</span>
+                        </div>
+                        <h3 class="text-xl font-bold font-rounded text-slate-900 mb-1">Función CRECIENTE</h3>
+                        <p class="text-xs text-slate-700 font-semibold mb-3">Si aumentás $x$, el valor de $y$ también <strong class="text-emerald-600 uppercase">aumenta</strong>.</p>
+                    </div>
+                    
+                    <div class="bg-emerald-50 rounded-2xl p-2 border-2 border-slate-900 flex justify-center">
+                        <svg class="w-full h-36" viewBox="0 0 200 130">
+                            <line x1="20" y1="110" x2="185" y2="110" stroke="#0f172a" stroke-width="2.5"/>
+                            <line x1="35" y1="15" x2="35" y2="120" stroke="#0f172a" stroke-width="2.5"/>
+                            <text x="175" y="102" fill="#0f172a" font-size="12" font-weight="bold">X</text>
+                            <text x="20" y="22" fill="#0f172a" font-size="12" font-weight="bold">Y</text>
+                            <line x1="25" y1="100" x2="175" y2="25" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="35" cy="95" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+                            <text x="45" y="98" fill="#d97706" font-size="11" font-weight="extrabold">b (0, b)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- DECRECIENTE -->
+                <div class="bg-white border-3 border-slate-900 rounded-3xl p-5 flex flex-col justify-between shadow-[5px_5px_0px_0px_#f43f5e]">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="canva-pill px-3 py-1 rounded-full text-xs font-black bg-rose-300 text-slate-900">
+                                m < 0 (Negativa)
+                            </span>
+                            <span class="text-3xl">📉</span>
+                        </div>
+                        <h3 class="text-xl font-bold font-rounded text-slate-900 mb-1">Función DECRECIENTE</h3>
+                        <p class="text-xs text-slate-700 font-semibold mb-3">Si aumentás $x$, el valor de $y$ <strong class="text-rose-600 uppercase">disminuye</strong>.</p>
+                    </div>
+                    
+                    <div class="bg-rose-50 rounded-2xl p-2 border-2 border-slate-900 flex justify-center">
+                        <svg class="w-full h-36" viewBox="0 0 200 130">
+                            <line x1="20" y1="110" x2="185" y2="110" stroke="#0f172a" stroke-width="2.5"/>
+                            <line x1="35" y1="15" x2="35" y2="120" stroke="#0f172a" stroke-width="2.5"/>
+                            <text x="175" y="102" fill="#0f172a" font-size="12" font-weight="bold">X</text>
+                            <text x="20" y="22" fill="#0f172a" font-size="12" font-weight="bold">Y</text>
+                            <line x1="25" y1="25" x2="175" y2="100" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="35" cy="30" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+                            <text x="45" y="33" fill="#d97706" font-size="11" font-weight="extrabold">b (0, b)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- CONSTANTE -->
+                <div class="bg-white border-3 border-slate-900 rounded-3xl p-5 flex flex-col justify-between shadow-[5px_5px_0px_0px_#f59e0b]">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="canva-pill px-3 py-1 rounded-full text-xs font-black bg-amber-300 text-slate-900">
+                                m = 0 (Nula)
+                            </span>
+                            <span class="text-3xl">➡️</span>
+                        </div>
+                        <h3 class="text-xl font-bold font-rounded text-slate-900 mb-1">Función CONSTANTE</h3>
+                        <p class="text-xs text-slate-700 font-semibold mb-3">El valor de $y$ <strong class="text-amber-700 uppercase">permanece igual</strong> para cualquier $x$.</p>
+                    </div>
+                    
+                    <div class="bg-amber-50 rounded-2xl p-2 border-2 border-slate-900 flex justify-center">
+                        <svg class="w-full h-36" viewBox="0 0 200 130">
+                            <line x1="20" y1="110" x2="185" y2="110" stroke="#0f172a" stroke-width="2.5"/>
+                            <line x1="35" y1="15" x2="35" y2="120" stroke="#0f172a" stroke-width="2.5"/>
+                            <text x="175" y="102" fill="#0f172a" font-size="12" font-weight="bold">X</text>
+                            <text x="20" y="22" fill="#0f172a" font-size="12" font-weight="bold">Y</text>
+                            <line x1="20" y1="60" x2="185" y2="60" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="35" cy="60" r="6" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+                            <text x="45" y="55" fill="#0284c7" font-size="11" font-weight="extrabold">b (0, b)</text>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PASOS PARA GRAFICAR EN EL CUADERNO (PASO A PASO DIDÁCTICO) -->
+            <div class="mt-8 bg-slate-900 text-white rounded-3xl p-6 shadow-[6px_6px_0px_0px_#000] border-3 border-slate-900">
+                <h3 class="text-xl font-bold font-rounded text-amber-300 mb-4 flex items-center gap-2">
+                    <span class="text-2xl">📐</span> ¿Cómo graficarla en tu cuaderno en 3 pasos simples?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-800 p-4 rounded-2xl border-2 border-slate-700 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 font-extrabold flex items-center justify-center shrink-0 font-rounded text-lg border border-slate-900">1</span>
+                        <div>
+                            <strong class="text-amber-300 text-sm block font-rounded">Paso 1: Marcar $b$</strong>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Ubicá la ordenada al origen en el eje vertical $Y$ en el punto <span class="katex-formula" data-formula="(0, b)"></span>.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-2xl border-2 border-slate-700 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 font-extrabold flex items-center justify-center shrink-0 font-rounded text-lg border border-slate-900">2</span>
+                        <div>
+                            <strong class="text-amber-300 text-sm block font-rounded">Paso 2: Usar la pendiente $m$</strong>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Desde el punto $b$, avanza a la derecha y sube/baja según la pendiente para marcar un segundo punto.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-2xl border-2 border-slate-700 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 font-extrabold flex items-center justify-center shrink-0 font-rounded text-lg border border-slate-900">3</span>
+                        <div>
+                            <strong class="text-amber-300 text-sm block font-rounded">Paso 3: Unir con regla</strong>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">Trazá una línea recta que pase por ambos puntos y se extienda hacia los dos lados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: EJEMPLOS CONCRETOS DE LA VIDA REAL -->
+        <div class="canva-card p-6 sm:p-8 bg-amber-50/90 border-slate-900">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-amber-500 text-white font-rounded font-extrabold flex items-center justify-center text-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#000]">4</span>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-rounded font-bold text-slate-900">3 Ejemplos Concretos en tu Vida Real</h2>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700">Mové los deslizadores para ver cómo la matemática calcula tus situaciones diarias</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- EJEMPLO 1: TAXI / UBER -->
+                <div class="bg-white border-3 border-slate-900 rounded-3xl p-5 flex flex-col justify-between shadow-[5px_5px_0px_0px_#f59e0b] relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-8xl">🚕</div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="p-2.5 bg-amber-300 text-slate-900 rounded-2xl text-2xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000]">🚕</span>
+                            <span class="canva-pill px-3 py-1 text-[10px] font-black bg-amber-200 text-slate-900 rounded-full uppercase">Viajes & Taxi</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold font-rounded text-slate-900 mb-1">Viaje en Taxi / Uber</h3>
+                        <p class="text-xs text-slate-700 font-medium mb-4">
+                            Tarifa fija de bajada de bandera: <strong class="text-amber-900 font-bold">$500</strong> + tarifa por distancia: <strong class="text-amber-900 font-bold">$200 / km</strong>.
+                        </p>
+
+                        <!-- Formula Badge -->
+                        <div class="bg-amber-100 border-2 border-slate-900 rounded-2xl p-3 text-center mb-4 shadow-[2px_2px_0px_0px_#000]">
+                            <span class="katex-formula text-lg font-bold text-amber-900" data-formula="y = 200 \cdot x + 500"></span>
+                        </div>
+
+                        <!-- Interactive Slider -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-900 space-y-3">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-800 font-bold">Distancia ($x$):</span>
+                                <span id="taxi-km-val" class="text-amber-800 font-black text-sm font-rounded bg-amber-200 px-2 py-0.5 rounded-lg border border-slate-900">5 km</span>
+                            </div>
+                            <input type="range" id="taxi-range" min="0" max="15" value="5" class="w-full">
+                            
+                            <div class="pt-2 border-t-2 border-slate-200 flex justify-between items-center">
+                                <span class="text-xs text-slate-600 font-bold">Costo a pagar ($y$):</span>
+                                <span id="taxi-cost-val" class="text-2xl font-black text-amber-600 font-rounded">$1,500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t-2 border-slate-100 text-xs text-slate-700 space-y-1 font-semibold">
+                        <div>• <strong class="text-slate-900">Pendiente ($m=200$):</strong> Precio por kilómetro</div>
+                        <div>• <strong class="text-slate-900">Ordenada ($b=500$):</strong> Costo base inicial</div>
+                    </div>
+                </div>
+
+                <!-- EJEMPLO 2: ALCANCÍA DE AHORROS -->
+                <div class="bg-white border-3 border-slate-900 rounded-3xl p-5 flex flex-col justify-between shadow-[5px_5px_0px_0px_#10b981] relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-8xl">🐷</div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="p-2.5 bg-emerald-300 text-slate-900 rounded-2xl text-2xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000]">🐷</span>
+                            <span class="canva-pill px-3 py-1 text-[10px] font-black bg-emerald-200 text-slate-900 rounded-full uppercase">Metas de Ahorro</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold font-rounded text-slate-900 mb-1">Alcancía de la Salida</h3>
+                        <p class="text-xs text-slate-700 font-medium mb-4">
+                            Tenés ahorrados <strong class="text-emerald-900 font-bold">$3.000</strong> e ingresás <strong class="text-emerald-900 font-bold">$1.000</strong> todas las semanas.
+                        </p>
+
+                        <!-- Formula Badge -->
+                        <div class="bg-emerald-100 border-2 border-slate-900 rounded-2xl p-3 text-center mb-4 shadow-[2px_2px_0px_0px_#000]">
+                            <span class="katex-formula text-lg font-bold text-emerald-900" data-formula="f(x) = 1000 \cdot x + 3000"></span>
+                        </div>
+
+                        <!-- Interactive Slider -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-900 space-y-3">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-800 font-bold">Tiempo ($x$):</span>
+                                <span id="ahorro-sem-val" class="text-emerald-800 font-black text-sm font-rounded bg-emerald-200 px-2 py-0.5 rounded-lg border border-slate-900">4 semanas</span>
+                            </div>
+                            <input type="range" id="ahorro-range" min="0" max="12" value="4" class="w-full">
+                            
+                            <div class="pt-2 border-t-2 border-slate-200 flex justify-between items-center">
+                                <span class="text-xs text-slate-600 font-bold">Total ahorrado ($y$):</span>
+                                <span id="ahorro-total-val" class="text-2xl font-black text-emerald-600 font-rounded">$7,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t-2 border-slate-100 text-xs text-slate-700 space-y-1 font-semibold">
+                        <div>• <strong class="text-slate-900">Recta Creciente:</strong> $m = +1000 > 0$</div>
+                        <div>• <strong class="text-slate-900">Ahorro previo ($b=3000$):</strong> Tu piso inicial</div>
+                    </div>
+                </div>
+
+                <!-- EJEMPLO 3: BATERÍA DEL CELULAR -->
+                <div class="bg-white border-3 border-slate-900 rounded-3xl p-5 flex flex-col justify-between shadow-[5px_5px_0px_0px_#f43f5e] relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-8xl">🔋</div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="p-2.5 bg-rose-300 text-slate-900 rounded-2xl text-2xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000]">🔋</span>
+                            <span class="canva-pill px-3 py-1 text-[10px] font-black bg-rose-200 text-slate-900 rounded-full uppercase">Tecnología</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold font-rounded text-slate-900 mb-1">Batería del Smartphone</h3>
+                        <p class="text-xs text-slate-700 font-medium mb-4">
+                            Empezás a jugar con <strong class="text-rose-900 font-bold">80%</strong> de carga y consumís <strong class="text-rose-900 font-bold">15%</strong> por hora de juego.
+                        </p>
+
+                        <!-- Formula Badge -->
+                        <div class="bg-rose-100 border-2 border-slate-900 rounded-2xl p-3 text-center mb-4 shadow-[2px_2px_0px_0px_#000]">
+                            <span class="katex-formula text-lg font-bold text-rose-900" data-formula="y = -15 \cdot x + 80"></span>
+                        </div>
+
+                        <!-- Interactive Slider -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-900 space-y-3">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-800 font-bold">Horas de juego ($x$):</span>
+                                <span id="bat-hrs-val" class="text-rose-800 font-black text-sm font-rounded bg-rose-200 px-2 py-0.5 rounded-lg border border-slate-900">3 hrs</span>
+                            </div>
+                            <input type="range" id="bat-range" min="0" max="5.3" step="0.5" value="3" class="w-full">
+                            
+                            <!-- Phone Battery Visual Bar -->
+                            <div class="w-full bg-slate-200 border-2 border-slate-900 h-6 rounded-full p-0.5 relative overflow-hidden flex items-center">
+                                <div id="battery-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 35%;"></div>
+                                <span id="battery-bar-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-slate-900">35%</span>
+                            </div>
+
+                            <div class="pt-1 flex justify-between items-center">
+                                <span class="text-xs text-slate-600 font-bold">Carga Restante ($y$):</span>
+                                <span id="bat-pct-val" class="text-2xl font-black text-rose-600 font-rounded">35%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t-2 border-slate-100 text-xs text-slate-700 space-y-1 font-semibold">
+                        <div>• <strong class="text-slate-900">Recta Decreciente:</strong> $m = -15 < 0$</div>
+                        <div>• <strong class="text-slate-900">Se apaga ($y=0$):</strong> a las 5,33 horas</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: LABORATORIO GRÁFICO INTERACTIVO -->
+        <div class="canva-card p-6 sm:p-8 bg-purple-50 border-purple-950">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-purple-600 text-white font-rounded font-extrabold flex items-center justify-center text-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#000]">🧪</span>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-rounded font-bold text-slate-900">Laboratorio Gráfico en Vivo</h2>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-700">Modificá los valores de la ecuación y mirá cómo cambia la recta instantáneamente</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-preset-taxi" class="canva-pill px-3 py-1.5 bg-amber-300 hover:bg-amber-400 text-slate-900 text-xs font-black rounded-xl">Preset Taxi</button>
+                    <button id="btn-preset-ahorro" class="canva-pill px-3 py-1.5 bg-emerald-300 hover:bg-emerald-400 text-slate-900 text-xs font-black rounded-xl">Preset Ahorro</button>
+                    <button id="btn-preset-bat" class="canva-pill px-3 py-1.5 bg-rose-300 hover:bg-rose-400 text-slate-900 text-xs font-black rounded-xl">Preset Batería</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- CONTROLES -->
+                <div class="lg:col-span-5 space-y-5 bg-white p-5 rounded-3xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#000]">
+                    
+                    <div class="bg-purple-100 p-4 rounded-2xl border-2 border-purple-300 text-center">
+                        <span class="text-xs font-extrabold text-purple-900 block uppercase">Ecuación Actual</span>
+                        <div id="live-equation" class="text-2xl sm:text-3xl font-extrabold text-purple-950 font-rounded mt-1">
+                            y = 2.0x + 1.0
+                        </div>
+                    </div>
+
+                    <!-- Slider Pendiente m -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-extrabold text-slate-800">Pendiente (<span class="katex-formula" data-formula="m"></span>):</span>
+                            <span id="slider-m-val" class="font-black text-purple-700 font-rounded text-base">2.0</span>
+                        </div>
+                        <input type="range" id="slider-m" min="-5" max="5" step="0.5" value="2" class="w-full">
+                        <p class="text-[11px] text-slate-500 font-semibold">Regula la inclinación y dirección de la recta.</p>
+                    </div>
+
+                    <!-- Slider Ordenada b -->
+                    <div class="space-y-2 pt-2 border-t border-slate-200">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-extrabold text-slate-800">Ordenada al origen (<span class="katex-formula" data-formula="b"></span>):</span>
+                            <span id="slider-b-val" class="font-black text-indigo-700 font-rounded text-base">1.0</span>
+                        </div>
+                        <input type="range" id="slider-b" min="-6" max="6" step="1" value="1" class="w-full">
+                        <p class="text-[11px] text-slate-500 font-semibold">Mueve la recta arriba o abajo en el eje Y.</p>
+                    </div>
+
+                    <div class="pt-2">
+                        <div id="slope-type-badge" class="canva-pill px-3 py-2 bg-emerald-200 text-slate-900 font-extrabold text-xs text-center rounded-xl">
+                             Recta Creciente (m > 0)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CANVAS PLANO CARTESIANO -->
+                <div class="lg:col-span-7 bg-white p-4 rounded-3xl border-3 border-slate-900 shadow-[5px_5px_0px_0px_#6b21a8] flex flex-col items-center">
+                    <canvas id="cartesian-canvas" width="450" height="350" class="w-full max-w-full h-auto bg-slate-50 rounded-2xl border-2 border-slate-300"></canvas>
+                    <div class="flex justify-between w-full px-4 pt-2 text-[11px] font-bold text-slate-500">
+                        <span>Punto verde = Corte en Eje Y $(0, b)$</span>
+                        <span>Plano Cartesiano Interactive 2D</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6: CHEAT SHEET DE MEMORIA / TIPS ESCOLARES -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            
+            <div class="canva-card p-5 bg-yellow-100/90 border-slate-900 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 font-bold text-2xl flex items-center justify-center shrink-0 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000]">
+                    📍
+                </div>
+                <div>
+                    <h3 class="font-extrabold font-rounded text-slate-900 text-base">Regla de los 2 Puntos</h3>
+                    <p class="text-xs text-slate-800 font-semibold mt-1 leading-relaxed">
+                        ¡Bastan únicamente <strong class="text-indigo-900">2 puntos</strong> en el plano cartesiano para poder trazar con tu regla toda la función lineal!
+                    </p>
+                </div>
+            </div>
+
+            <div class="canva-card p-5 bg-sky-100/90 border-slate-900 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-400 text-slate-900 font-bold text-2xl flex items-center justify-center shrink-0 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000]">
+                    ⏸️
+                </div>
+                <div>
+                    <h3 class="font-extrabold font-rounded text-slate-900 text-base">Rectas Paralelas</h3>
+                    <p class="text-xs text-slate-800 font-semibold mt-1 leading-relaxed">
+                        Jamás se tocan porque tienen la <strong class="text-sky-900">misma pendiente</strong>: 
+                        <span class="katex-formula font-bold" data-formula="m_1 = m_2"></span>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="canva-card p-5 bg-purple-100/90 border-slate-900 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-purple-400 text-slate-900 font-bold text-2xl flex items-center justify-center shrink-0 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000]">
+                    ➕
+                </div>
+                <div>
+                    <h3 class="font-extrabold font-rounded text-slate-900 text-base">Rectas Perpendiculares</h3>
+                    <p class="text-xs text-slate-800 font-semibold mt-1 leading-relaxed">
+                        Se cruzan formando 90°. Sus pendientes son inversas y opuestas: 
+                        <span class="katex-formula font-bold" data-formula="m_2 = -\frac{1}{m_1}"></span>.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER CANVA BOTÓN IMPRESIÓN -->
+         <!--<footer class="text-center py-6 border-t-3 border-slate-900/30 text-slate-800 text-xs sm:text-sm font-bold flex flex-col md:flex-row items-center justify-between gap-4 no-print">
+            <p class="font-handwriting text-2xl text-slate-900">🏫 Material Didáctico Escolar • Listo para imprimir en imprenta o gigantografía</p>
+            <button onclick="window.print()" class="canva-pill px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold font-rounded transition flex items-center gap-2 shadow-[4px_4px_0px_0px_#000] rounded-2xl">
+                <i class="fa-solid fa-print"></i> Imprimir Póster o Guardar PDF
+            </button>
+        </footer> -->
+
+    </div>
+
+    <!-- JAVASCRIPT INTERACTIVE LOGIC -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Render KaTeX Math
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+
+            document.querySelectorAll('.katex-formula').forEach(el => {
+                const formula = el.getAttribute('data-formula');
+                if (formula) {
+                    katex.render(formula, el, { throwOnError: false });
+                }
+            });
+
+            // 1. Interactive Sliders logic
+            // Taxi
+            const taxiRange = document.getElementById('taxi-range');
+            const taxiKmVal = document.getElementById('taxi-km-val');
+            const taxiCostVal = document.getElementById('taxi-cost-val');
+
+            taxiRange.addEventListener('input', (e) => {
+                const km = parseInt(e.target.value);
+                const cost = 200 * km + 500;
+                taxiKmVal.textContent = `${km} km`;
+                taxiCostVal.textContent = `$${cost.toLocaleString('es-AR')}`;
+            });
+
+            // Ahorros
+            const ahorroRange = document.getElementById('ahorro-range');
+            const ahorroSemVal = document.getElementById('ahorro-sem-val');
+            const ahorroTotalVal = document.getElementById('ahorro-total-val');
+
+            ahorroRange.addEventListener('input', (e) => {
+                const sem = parseInt(e.target.value);
+                const total = 1000 * sem + 3000;
+                ahorroSemVal.textContent = `${sem} sem${sem !== 1 ? 'anas' : 'ana'}`;
+                ahorroTotalVal.textContent = `$${total.toLocaleString('es-AR')}`;
+            });
+
+            // Batería
+            const batRange = document.getElementById('bat-range');
+            const batHrsVal = document.getElementById('bat-hrs-val');
+            const batPctVal = document.getElementById('bat-pct-val');
+            const batteryBar = document.getElementById('battery-bar');
+            const batteryBarText = document.getElementById('battery-bar-text');
+
+            batRange.addEventListener('input', (e) => {
+                const hrs = parseFloat(e.target.value);
+                let pct = Math.max(0, Math.round(-15 * hrs + 80));
+                
+                batHrsVal.textContent = `${hrs} hrs`;
+                batPctVal.textContent = `${pct}%`;
+                batteryBarText.textContent = `${pct}%`;
+                batteryBar.style.width = `${pct}%`;
+
+                if (pct > 50) {
+                    batteryBar.className = "h-full bg-emerald-500 rounded-full transition-all duration-300";
+                } else if (pct > 20) {
+                    batteryBar.className = "h-full bg-amber-500 rounded-full transition-all duration-300";
+                } else {
+                    batteryBar.className = "h-full bg-rose-500 rounded-full transition-all duration-300";
+                }
+            });
+
+            // 2. LIVE CARTESIAN CANVAS PLOTTER
+            const canvas = document.getElementById('cartesian-canvas');
+            const ctx = canvas.getContext('2d');
+            const sliderM = document.getElementById('slider-m');
+            const sliderB = document.getElementById('slider-b');
+            const sliderMVal = document.getElementById('slider-m-val');
+            const sliderBVal = document.getElementById('slider-b-val');
+            const liveEq = document.getElementById('live-equation');
+            const badgeType = document.getElementById('slope-type-badge');
+
+            function drawCartesianGrid() {
+                const w = canvas.width;
+                const h = canvas.height;
+                const originX = w / 2;
+                const originY = h / 2;
+                const scale = 25; // pixels per unit
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Grid lines
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+
+                for (let x = 0; x < w; x += scale) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, h);
+                    ctx.stroke();
+                }
+
+                for (let y = 0; y < h; y += scale) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(w, y);
+                    ctx.stroke();
+                }
+
+                // Axes X and Y
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 2.5;
+
+                // Axis X
+                ctx.beginPath();
+                ctx.moveTo(0, originY);
+                ctx.lineTo(w, originY);
+                ctx.stroke();
+
+                // Axis Y
+                ctx.beginPath();
+                ctx.moveTo(originX, 0);
+                ctx.lineTo(originX, h);
+                ctx.stroke();
+
+                // Axis labels
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 12px Plus Jakarta Sans';
+                ctx.fillText('X', w - 15, originY - 8);
+                ctx.fillText('Y', originX + 8, 15);
+
+                // Draw function y = m*x + b
+                const m = parseFloat(sliderM.value);
+                const b = parseFloat(sliderB.value);
+
+                // Calculate 2 points on edges
+                const x1 = -10;
+                const y1 = m * x1 + b;
+                const x2 = 10;
+                const y2 = m * x2 + b;
+
+                const cx1 = originX + x1 * scale;
+                const cy1 = originY - y1 * scale;
+                const cx2 = originX + x2 * scale;
+                const cy2 = originY - y2 * scale;
+
+                // Line
+                ctx.strokeStyle = m > 0 ? '#10b981' : (m < 0 ? '#f43f5e' : '#f59e0b');
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.moveTo(cx1, cy1);
+                ctx.lineTo(cx2, cy2);
+                ctx.stroke();
+
+                // Y-intercept point (0, b)
+                const pointY = originY - b * scale;
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.arc(originX, pointY, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+
+                // Update text displays
+                sliderMVal.textContent = m.toFixed(1);
+                sliderBVal.textContent = b.toFixed(1);
+                
+                const sign = b >= 0 ? '+' : '-';
+                const absB = Math.abs(b);
+                liveEq.textContent = `y = ${m.toFixed(1)}x ${sign} ${absB.toFixed(1)}`;
+
+                if (m > 0) {
+                    badgeType.textContent = "📈 Recta Creciente (m > 0)";
+                    badgeType.className = "canva-pill px-3 py-2 bg-emerald-200 text-slate-900 font-extrabold text-xs text-center rounded-xl";
+                } else if (m < 0) {
+                    badgeType.textContent = "📉 Recta Decreciente (m < 0)";
+                    badgeType.className = "canva-pill px-3 py-2 bg-rose-200 text-slate-900 font-extrabold text-xs text-center rounded-xl";
+                } else {
+                    badgeType.textContent = "➡️ Recta Constante (m = 0)";
+                    badgeType.className = "canva-pill px-3 py-2 bg-amber-200 text-slate-900 font-extrabold text-xs text-center rounded-xl";
+                }
+            }
+
+            sliderM.addEventListener('input', drawCartesianGrid);
+            sliderB.addEventListener('input', drawCartesianGrid);
+
+            // Presets
+            document.getElementById('btn-preset-taxi').addEventListener('click', () => {
+                sliderM.value = 2;
+                sliderB.value = 3;
+                drawCartesianGrid();
+            });
+
+            document.getElementById('btn-preset-ahorro').addEventListener('click', () => {
+                sliderM.value = 1;
+                sliderB.value = 4;
+                drawCartesianGrid();
+            });
+
+            document.getElementById('btn-preset-bat').addEventListener('click', () => {
+                sliderM.value = -1.5;
+                sliderB.value = 5;
+                drawCartesianGrid();
+            });
+
+            // Initial Draw
+            drawCartesianGrid();
+        });
+    </script>
+</body>
+</html>
